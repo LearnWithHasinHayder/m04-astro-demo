@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<Layout>
+	<main>
+		<h1>{post.data.title}</h1>
+		<p>{post.data.description}</p>
+		<p>By {post.data.author} on {post.data.pubDate.toDateString()}</p>
+		<Content />
+		<a href="/blog">Back to Blog</a>
+	</main>
+</Layout>
+
+<style>
+	main {
+		max-width: 800px;
+		margin: 0 auto;
+		padding: 2rem;
+		font-family: Arial, sans-serif;
+	}
+
+	h1 {
+		color: #333;
+		margin-bottom: 0.5rem;
+	}
+
+	p {
+		margin: 0.5rem 0;
+		color: #555;
+	}
+
+	a {
+		display: inline-block;
+		margin-top: 2rem;
+		padding: 0.5rem 1rem;
+		background-color: #007acc;
+		color: white;
+		text-decoration: none;
+		border-radius: 4px;
+	}
+
+	a:hover {
+		background-color: #005999;
+	}
+</style>

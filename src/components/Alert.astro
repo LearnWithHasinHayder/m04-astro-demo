@@ -1,0 +1,17 @@
+---
+const { type, heading } = Astro.props
+const colors = {
+  info: "blue",
+  warning: "orange",
+  error: "red",
+  success: "green",
+}
+
+---
+<div style={`color: ${colors[type]}`}>
+  <h2>{heading || "Default Heading"}</h2>
+  <p>
+    Type: {type}
+  </p>
+  <slot />
+</div>

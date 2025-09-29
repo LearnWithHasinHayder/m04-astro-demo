@@ -1,0 +1,52 @@
+---
+import Layout from "../layouts/Layout.astro"
+import Alert from "../components/Alert.astro"
+import Weather from "../components/Weather.astro"
+import {weatherData} from "../data"
+import WeatherVue from "../components/Weather.vue"
+import WeatherReact from "../components/Weather.jsx"
+---
+
+<Layout>
+  <main>
+    <h1>Demo Page</h1>
+    <p>This is the demo page of the website.</p>
+    <!-- <Weather type="sunny" temperature="23" location="Dhaka"/>
+    <br/>
+    <Weather type="rainy" temperature="21" location="Rajshahi"/>
+    <br/>
+    <Weather type="cloudy" temperature="18" location="Khulna"/> -->
+
+    {weatherData.map((wd)=>(
+      <Weather type={wd[1]} temperature={wd[2]} location={wd[0]}/>
+      <br/>
+    ))}
+    <br/>
+    <h2>Vue</h2>
+    <WeatherVue type="rainy" temperature="21" location="Rajshahi"/>
+    <br/>
+    <h2>React</h2>
+    <WeatherReact type="cloudy" temperature="19" location="Dhaka"/>
+
+    <!-- <Alert type="info">
+      This is an informational alert message.
+    </Alert>
+
+    <Alert type="error">
+      This is an error alert message.
+    </Alert>
+
+    <Alert type="success">
+      This is an success alert message.
+    </Alert> -->
+    </main>
+</Layout>
+
+<style>
+	main {
+		max-width: 800px;
+		margin: 0 auto;
+		padding: 2rem;
+		font-family: Arial, sans-serif;
+	}
+</style>
